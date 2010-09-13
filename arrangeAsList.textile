@@ -1,0 +1,44 @@
+If you want to have your tree in an ordered List accordingly to the tree strucutre, 
+you can use this codesnippet! It is very helpfull for displaing sitemap's using the "treeTable plugin":http://plugins.jquery.com/project/treeTable.
+
+
+<pre>
+<code>
+class Cms::Node::Node < ActiveRecord::Base
+  has_ancestry :cache_depth=>true
+  acts_as_list :scope=> 'ancestry = \'#{ancestry}\''
+  named_scope :ordered, :order=>"ancestry_depth,position DESC"
+
+
+    def self.arrangeAsList options = {}
+      scope =
+        if options[:order].nil?
+          self.base_class.ordered
+        else
+          self.base_class.ordered options.delete(:order)
+        end
+      # Get all nodes ordered by ancestry and start sorting them into an empty hash
+      orderedArray = []
+      unorderedArray = scope.all(options)
+      unorderedArray.each do |node|
+        if node.is_root?
+          orderedArray << node.id
+        else
+          for ancestor_id in node.ancestor_ids.reverse
+            if (index = orderedArray.index(ancestor_id)) != nil
+              orderedArray.insert(index+1, node.id)
+              break;
+            end
+          end
+        end
+      end
+
+      unorderedArray.each do |node|
+        orderedArray[orderedArray.index(node.id)] = node
+      end
+      return orderedArray
+    end
+end
+
+</code>
+</pre>
