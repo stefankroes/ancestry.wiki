@@ -34,5 +34,8 @@ class Cms::Node::Node < ActiveRecord::Base
       return orderedArray
     end
 
+end
+
+
 </code>
 </pre>
