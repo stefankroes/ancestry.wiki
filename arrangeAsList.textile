@@ -24,12 +24,7 @@ class Cms::Node::Node < ActiveRecord::Base
         if node.is_root?
           orderedArray << node.id
         else
-          for ancestor_id in node.ancestor_ids.reverse
-            if (index = orderedArray.index(ancestor_id)) != nil
-              orderedArray.insert(index+1, node.id)
-              break;
-            end
-          end
+          orderedArray.insert(orderedArray.index(node.parent_id)+1, node.id)
         end
       end
 
@@ -38,7 +33,6 @@ class Cms::Node::Node < ActiveRecord::Base
       end
       return orderedArray
     end
-end
 
 </code>
 </pre>
