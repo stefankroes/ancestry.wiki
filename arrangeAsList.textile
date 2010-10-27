@@ -1,9 +1,7 @@
 If you want to have your tree in an ordered List accordingly to the tree strucutre, 
 you can use this codesnippet! It is very helpfull for displaing sitemap's using the "treeTable plugin":http://plugins.jquery.com/project/treeTable.
 
-
-<pre>
-<code>
+```ruby
 class Cms::Node::Node < ActiveRecord::Base
   has_ancestry :cache_depth=>true
   acts_as_list :scope=> 'ancestry = \'#{ancestry}\''
@@ -35,7 +33,4 @@ class Cms::Node::Node < ActiveRecord::Base
     end
 
 end
-
-
-</code>
-</pre>
+```
