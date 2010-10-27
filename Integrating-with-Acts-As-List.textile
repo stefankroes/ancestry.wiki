@@ -4,7 +4,7 @@ I've also added in a sort method that works well with the awesome_nested_set way
 
 Add these methods to the model that ancestry is applied to:
 
-<pre>
+```ruby
 # Accepts the typical array of ids from a scriptaculous sortable. It is called on the instance being moved
 def sort(array_of_ids)
 	if array_of_ids.first == id.to_s
@@ -49,4 +49,4 @@ def move_to_right_of(reference_instance)
 	  end
 	end   
 end
-</pre>
+```
