@@ -8,14 +8,14 @@ Assuming we have a model `Category`
 ```ruby
     before_save :cache_ancestry
     def cache_ancestry
-      self.names_path_cache = path.map(&:name).join('/')
+      self.names_depth_cache = path.map(&:name).join('/')
     end
 ```
 
 * In the controller: 
 
 ```ruby 
-    @categories = Category.order(:names_path_cache).map { |c| ["-" * c.depth + c.name,c.id] }
+    @categories = Category.order(:names_depth_cache).map { |c| ["-" * c.depth + c.name,c.id] }
 ```
 
 * In the form:
