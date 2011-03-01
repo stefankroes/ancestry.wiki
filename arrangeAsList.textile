@@ -1,11 +1,11 @@
 If you want to have your tree in an ordered List accordingly to the tree strucutre, 
-you can use this codesnippet! It is very helpfull for displaing sitemap's using the "treeTable plugin":http://plugins.jquery.com/project/treeTable.
+you can use this codesnippet! It is very helpful for displaying sitemaps using the "treeTable plugin": http://plugins.jquery.com/project/treeTable.
 
 ```ruby
 class Cms::Node::Node < ActiveRecord::Base
-  has_ancestry :cache_depth=>true
-  acts_as_list :scope=> 'ancestry = \'#{ancestry}\''
-  named_scope :ordered, :order=>"ancestry_depth,position DESC"
+  has_ancestry :cache_depth =>true
+  acts_as_list :scope => "ancestry = '#{ancestry}'"
+  named_scope :ordered, :order => "ancestry_depth,position DESC"
 
 
     def self.arrangeAsList options = {}
