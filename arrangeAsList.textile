@@ -4,7 +4,7 @@ you can use this codesnippet! It is very helpful for displaying sitemaps using t
 ```ruby
 class Cms::Node::Node < ActiveRecord::Base
   has_ancestry :cache_depth =>true
-  acts_as_list :scope => "ancestry = '#{ancestry}'"
+  acts_as_list :scope => 'ancestry = \\'#{ancestry}\\''
   named_scope :ordered, :order => "ancestry_depth,position DESC"
 
 
