@@ -41,7 +41,7 @@ Assuming we have a model `Category`
 ```
 
 ## Option 3: Helper method
-  The problem with some of the options above (at lest option2) is that it doesn't keep the order of the category. You can bypass this by doing the following:
+  The problem with some of the options above (at laest option2) is that it doesn't keep the order of the category. You can bypass this by doing the following:
 
 * In the form:
 
