@@ -39,3 +39,29 @@ Assuming we have a model `Category`
       }.map{ |c| ["-" * (c.depth - 1) + c.name,c.id] 
       }.unshift(["-- none --", nil])
 ```
+
+## Option 3: Helper method
+  The problem with some of the options above (at lest option2) is that it doesn't keep the order of the category. You can bypass this by doing the following:
+
+* In the form:
+
+```ruby
+    <%= f.select :parent_id, @categories%>
+```
+
+* In the controller:
+
+```ruby
+    @categories = ancestry_options(Category.scoped.arrange(:order => 'name') {|i| "#{'-' * i.depth} #{i.name}" }
+
+    def ancestry_options(items)
+      result = []
+      items.map do |item, sub_items|
+        result << [yield(item), item.id]
+        #this is a recursive call:
+        result += ancestry_options(sub_items) {|i| "#{'-' * i.depth} #{i.name}" }
+      end
+      result
+    end
+```
+The main benefit of the above's implementation is that it's a single SQL call (for efficiency) and the order remains as it should.
