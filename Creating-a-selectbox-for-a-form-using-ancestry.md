@@ -52,7 +52,7 @@ Assuming we have a model `Category`
 * In the controller:
 
 ```ruby
-    @categories = ancestry_options(Category.scoped.arrange(:order => 'name') {|i| "#{'-' * i.depth} #{i.name}" }
+    @categories = ancestry_options(Category.scoped.arrange(:order => 'name')) {|i| "#{'-' * i.depth} #{i.name}" }
 
     def ancestry_options(items)
       result = []
