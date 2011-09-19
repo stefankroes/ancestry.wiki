@@ -14,9 +14,11 @@ Assuming we have a model `Category`
 
 * In the controller: 
 
+
 ```ruby 
     @categories = Category.order(:names_depth_cache).map { |c| ["-" * c.depth + c.name,c.id] }
 ```
+
 
 * In the form:
 
@@ -33,6 +35,7 @@ Assuming we have a model `Category`
 ```
 
 * In the controller:
+
 ```ruby
     Category.all.each { |c| c.ancestry = c.ancestry.to_s + (c.ancestry != nil ? "/" : '') + c.id.to_s 
       }.sort {|x,y| x.ancestry <=> y.ancestry 
@@ -54,12 +57,14 @@ Assuming we have a model `Category`
 ```ruby
     @categories = ancestry_options(Category.scoped.arrange(:order => 'name')) {|i| "#{'-' * i.depth} #{i.name}" }
 
-    def ancestry_options(items)
+    def ancestry_options(items, &block)
+      return ancestry_options(items){ |i| "#{'-' * i.depth} #{i.name}" } unless block_given?
+
       result = []
       items.map do |item, sub_items|
         result << [yield(item), item.id]
         #this is a recursive call:
-        result += ancestry_options(sub_items) {|i| "#{'-' * i.depth} #{i.name}" }
+        result += ancestry_options(sub_items, &block)
       end
       result
     end
