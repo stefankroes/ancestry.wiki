@@ -70,3 +70,49 @@ Assuming we have a model `Category`
     end
 ```
 The main benefit of the above's implementation is that it's a single SQL call (for efficiency) and the order remains as it should.
+
+## Option 3: Using arrange_as_array
+
+You can use [arrange_as_array](https://github.com/stefankroes/ancestry/wiki/arrange_as_array) to build the list of options easily.
+
+And then define an extra method for the select display name. You can even enforce that the current page's subtree is not displayed, if you want to present only the valid parents:
+
+* In the form:
+
+```ruby
+  <%= f.collection_select :parent_id, @categories, :id, :name_for_selects, :include_blank => true %>
+```
+
+* In the model:
+
+```
+class Category < ActiveRecord::Base
+  has_ancestry
+
+  def self.arrange_as_array(options={}, hash=nil)                                                                                                                                                            
+    hash ||= arrange(options)
+
+    arr = []
+    hash.each do |node, children|
+      arr << node
+      arr += arrange_as_array(options, children) unless children.empty?
+    end
+    arr
+  end
+
+  def name_for_selects
+    "#{'-' * level} #{name}"
+  end
+
+  def possible_parents
+    parents = Category.arrange_as_array(:order => 'name')
+    return new_record? ? parents : parents - subtree
+  end
+end
+```
+
+* In the controller:
+
+```ruby
+@categories = Category.arrange_as_array(:order => 'name', @category.possible_parents)
+```
