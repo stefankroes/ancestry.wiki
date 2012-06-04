@@ -1,7 +1,7 @@
 If you want to have your tree in an ordered List accordingly to the tree structure (for example to represent the children in a sorted out list in a select), you can use this snippet:
 ```ruby
 class Node < ActiveRecord::Base
-  has_ancestry :cache
+  has_ancestry
 
   def self.arrange_as_array(options={}, hash=nil)                                                                                                                                                            
     hash ||= arrange(options)
@@ -13,6 +13,7 @@ class Node < ActiveRecord::Base
     end
     arr
   end
+end
 ```
 
 Usage:
