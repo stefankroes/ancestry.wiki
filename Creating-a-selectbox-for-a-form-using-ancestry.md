@@ -71,7 +71,7 @@ Assuming we have a model `Category`
 ```
 The main benefit of the above's implementation is that it's a single SQL call (for efficiency) and the order remains as it should.
 
-## Option 3: Using arrange_as_array
+## Option 4: Using arrange_as_array
 
 You can use [arrange_as_array](https://github.com/stefankroes/ancestry/wiki/arrange_as_array) to build the list of options easily.
 
