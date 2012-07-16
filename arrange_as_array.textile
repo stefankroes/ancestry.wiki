@@ -25,14 +25,14 @@ c = Node.create(:name => "c", :parent => b)
 d = Node.create(:name => "d", :parent => b)
 e = Node.create(:name => "e", :parent => c)
 
-Node.arrange_as_array.each{|n| puts "#{'-' * n.level} #{n.name}" }
+Node.arrange_as_array.each{|n| puts "#{'-' * n.depth} #{n.name}" }
  - a
  - b
  -- c
  --- e
  -- d
 
-Node.arrange_as_array(:order => 'name DESC').each{|n| puts "#{'-' * n.level} #{n.name}" }
+Node.arrange_as_array(:order => 'name DESC').each{|n| puts "#{'-' * n.depth} #{n.name}" }
  - b
  - a
  -- d
