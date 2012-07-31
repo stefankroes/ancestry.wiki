@@ -1,6 +1,6 @@
 If you want acts_as_list to work with ancestry, getting the sorting "sorted out" can be tricky.
 
-The correct solution is (hidden in one closed issue](https://github.com/stefankroes/ancestry/issues/78), but it's not trivial; here it is:
+The correct solution is [hidden in one closed issue](https://github.com/stefankroes/ancestry/issues/78), but it's not trivial; here it is:
 
 ```
 class Page < ActiveRecord::Base
