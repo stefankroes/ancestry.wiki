@@ -2,7 +2,7 @@ If you want [acts_as_list](https://github.com/swanandp/acts_as_list) to work wit
 
 The correct solution is [hidden in one closed issue](https://github.com/stefankroes/ancestry/issues/78), but it's not trivial; here it is:
 
-```
+```ruby
 class Page < ActiveRecord::Base
   has_ancestry
   acts_as_list
