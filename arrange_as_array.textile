@@ -3,7 +3,7 @@ If you want to have your tree in an ordered List accordingly to the tree structu
 class Node < ActiveRecord::Base
   has_ancestry
 
-  def self.arrange_as_array(options={}, hash=nil)                                                                                                                                                            
+  def self.arrange_as_array(options={}, hash=nil)                    
     hash ||= arrange(options)
 
     arr = []
