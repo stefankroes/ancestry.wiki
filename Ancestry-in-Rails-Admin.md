@@ -6,12 +6,12 @@ class Category < ActiveRecord::Base
 
 Rails admin configuration snippet :
 
-  config.model Category do
+    config.model Category do
       field :name
       field :parent_id, :enum do
         enum do
           except = bindings[:object].id
           Category.where("id != ?", except).map { |c| [ c.name, c.id ] }
         end
+      end
     end
-  end
