@@ -15,3 +15,5 @@ Rails admin configuration snippet :
         end
       end
     end
+
+Drag and drop tree view plugin for rails_admin: https://github.com/dalpo/rails_admin_nestable
