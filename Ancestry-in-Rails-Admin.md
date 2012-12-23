@@ -1,8 +1,8 @@
 Category model snippet:
 
-class Category < ActiveRecord::Base
-  attr_accessible :name, :parent_id
-  has_ancestry
+    class Category < ActiveRecord::Base
+      attr_accessible :name, :parent_id
+      has_ancestry
 
 Rails admin configuration snippet :
 
