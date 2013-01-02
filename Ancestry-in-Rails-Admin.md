@@ -16,4 +16,6 @@ Rails admin configuration snippet :
       end
     end
 
+Note that parent_id is virtual attribute and is not column in database.
+
 Drag and drop tree view plugin for rails_admin: https://github.com/dalpo/rails_admin_nestable
