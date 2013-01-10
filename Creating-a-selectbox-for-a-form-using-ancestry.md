@@ -95,13 +95,13 @@ class Category < ActiveRecord::Base
     arr = []
     hash.each do |node, children|
       arr << node
-      arr += arrange_as_array(options, children) unless children.empty?
+      arr += arrange_as_array(options, children) unless children.nil?
     end
     arr
   end
 
   def name_for_selects
-    "#{'-' * level} #{name}"
+    "#{'-' * depth} #{name}"
   end
 
   def possible_parents
