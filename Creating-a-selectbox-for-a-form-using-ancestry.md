@@ -114,5 +114,5 @@ end
 * In the controller:
 
 ```ruby
-@categories = Category.arrange_as_array(:order => 'name', @category.possible_parents)
+@categories = Category.arrange_as_array({:order => 'name'}, @category.possible_parents)
 ```
