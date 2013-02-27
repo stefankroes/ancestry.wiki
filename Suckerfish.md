@@ -1,4 +1,4 @@
-want a suckerfish dropdown? [[http://www.alistapart.com/articles/dropdowns/]]
+want a [suckerfish dropdown](http://www.alistapart.com/articles/dropdowns)?
 
 ```ruby
   def suckerfish(node)
