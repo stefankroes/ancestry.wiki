@@ -10,7 +10,7 @@ Rails admin configuration snippet :
       field :name
       field :parent_id, :enum do
         enum do
-          except = bindings[:object].id
+          except = bindings[:object].id.nil? ? 0 : bindings[:object].id
           Category.where("id != ?", except).map { |c| [ c.name, c.id ] }
         end
       end
