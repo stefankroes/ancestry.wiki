@@ -4,14 +4,18 @@ Category model snippet:
       attr_accessible :name, :parent_id
       has_ancestry
 
+      def parent_enum
+        Category.where.not(id: id).map { |c| [ c.name, c.id ] }
+      end
+    end
+
 Rails admin configuration snippet :
 
     config.model Category do
       field :name
       field :parent_id, :enum do
-        enum do
-          except = bindings[:object].id.nil? ? 0 : bindings[:object].id
-          Category.where("id != ?", except).map { |c| [ c.name, c.id ] }
+        enum_method do
+          :parent_enum
         end
       end
     end
