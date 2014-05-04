@@ -7,6 +7,11 @@ It is used in the [sane_ancestry?](https://github.com/stefankroes/ancestry/blob/
 
 Using rails you can simply override the above constant f.ex. in an initializer:
 
-    Ancestry::ANCESTRY_PATTERN = /\A[\w\-]+(\/[\w\-]+)*\z/
+    module Ancestry
+      # Setting the pattern this way silences the warning when
+      # we overwrite a constant
+      send :remove_const, :ANCESTRY_PATTERN
+      const_set :ANCESTRY_PATTERN, /\A[\w\-]+(\/[\w\-]+)*\z/
+    end
 
 Of course it depends on how your uuid's are shaped, this regex matches ids made up of: `a-zA-Z0-9_-`
