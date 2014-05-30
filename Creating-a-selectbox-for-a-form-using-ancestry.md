@@ -23,7 +23,7 @@ Assuming we have a model `Category`
 * In the form:
 
 ```ruby
-    <%= f.select :parent_id, @categories%>
+    <%= f.select :parent_id, @categories %>
 ```
 
 ## Option 2: Complicated ruby
@@ -31,13 +31,13 @@ Assuming we have a model `Category`
 * In the form:
 
 ```ruby
-    <%= f.select :parent_id, @categories%>
+    <%= f.select :parent_id, @categories %>
 ```
 
 * In the controller:
 
 ```ruby
-    Category.all.each { |c| c.ancestry = c.ancestry.to_s + (c.ancestry != nil ? "/" : '') + c.id.to_s 
+    @categories = Category.all.each { |c| c.ancestry = c.ancestry.to_s + (c.ancestry != nil ? "/" : '') + c.id.to_s 
       }.sort {|x,y| x.ancestry <=> y.ancestry 
       }.map{ |c| ["-" * (c.depth - 1) + c.name,c.id] 
       }.unshift(["-- none --", nil])
@@ -49,7 +49,7 @@ Assuming we have a model `Category`
 * In the form:
 
 ```ruby
-    <%= f.select :parent_id, @categories%>
+    <%= f.select :parent_id, @categories %>
 ```
 
 * In the controller:
