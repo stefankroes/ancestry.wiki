@@ -1,6 +1,6 @@
 If you have a need to render your ancestry tree of any depth you can use the following helper to make it so. 
 The Helper takes some options, mostly for styling. There are a few options for sorting the actual hash by the current level we are in as well. 
-
+```ruby
 #### Configuration options
     :list_type # the type of list to render (ul or ol)
     :list_style # this is used for setting up some pre-formatted styles. Can be removed if not needed. 
@@ -11,8 +11,9 @@ The Helper takes some options, mostly for styling. There are a few options for s
     :li_class_top # applies given class(es) to list items (li) of depth = 0
     :li_class_children # applies given class(es) to list items (li) of depth > 0
     :sort_by # sort the hash by attributes of your ancestry object e.g. [:name] or [:order, :name]
-
+```
 #### Helper 
+```ruby
     # app/helpers/ancestry_helper.rb
     module AncestryHelper
       # arranged as tree expects 3 arguments. The hash from has_ancestry.arrange() method, options, and a render block
@@ -84,8 +85,9 @@ The Helper takes some options, mostly for styling. There are a few options for s
       end
     
     end
-
+```
 #### How to use in view
+```ruby
     # Normally this variable would be set from the controller, but for examples sake
     # Lets pretend we have a Category model that has_ancestry
     @categories = Category.arrange
@@ -107,3 +109,4 @@ The Helper takes some options, mostly for styling. There are a few options for s
       # stuff that goes inside the <li></li> tags
       <%= link_to category.name, category_path(category) %>
     <% end %>
+```
