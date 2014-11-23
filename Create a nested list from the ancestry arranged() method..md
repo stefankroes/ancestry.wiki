@@ -1,5 +1,5 @@
 If you have a need to render your ancestry tree of any depth you can use the following helper to make it so. 
-The Helper takes some options, mostly for styling. There are a few options for sorting the actual hash by the current level we are in as well. 
+The Helper takes some options, mostly for styling. There is an option for sorting the tree by the current level (or group) we are in. 
 
 Note: This helper should not care about filtering or children depth. That should be handled via the normal ancestry methods before arrange() is called.
 
