@@ -24,15 +24,15 @@ module AncestryHelper
   def arranged_tree_as_list(hash, options = {}, &block)
 
     options = {
-    :list_type            => :ul,
-    :list_style           => '', 
-    :ul_class             => [],
-    :ul_class_top         => [],
-    :ul_class_children    => [],
-    :li_class             => [],
-    :li_class_top         => [],
-    :li_class_children    => [],
-    :sort_by              => []
+      :list_type            => :ul,
+      :list_style           => '', 
+      :ul_class             => [],
+      :ul_class_top         => [],
+      :ul_class_children    => [],
+      :li_class             => [],
+      :li_class_top         => [],
+      :li_class_children    => [],
+      :sort_by              => []
     }.merge(options)
 
     # setup any custom list styles you want to use here. An example is excluded
