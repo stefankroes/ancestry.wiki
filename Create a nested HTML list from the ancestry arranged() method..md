@@ -3,6 +3,8 @@ The Helper takes some options, mostly for styling. There is an option for sortin
 
 Note: This helper should not care about filtering or children depth. That should be handled via the normal ancestry methods before arrange() is called.
 
+Secondary Note: This helper also assumes you are using the ```ruby has_ancestry :cache_depth => true``` option. If you are not using this, remove the references in the helper to 'ancestry_depth'.
+
 ```ruby
 #### Configuration options
 :list_type # the type of list to render (ul or ol)
@@ -52,6 +54,7 @@ module AncestryHelper
       hash = Hash[hash.sort_by{|k, v| options[:sort_by].collect {|sort| k.send(sort)} } ]
     end
 
+    current_depth = 0
     # and here... we... go...
     hash.each do |object, children|
 
@@ -67,6 +70,7 @@ module AncestryHelper
           output << content_tag(:li, capture(object, &block) + arranged_tree_as_list(children, options, &block).html_safe,  :class => li_classes)
         else
           output << content_tag(:li, capture(object, &block), :class => li_classes).html_safe
+          current_depth = object.ancestry_depth
         end
 
     end
@@ -75,7 +79,7 @@ module AncestryHelper
       
       ul_classes = options[:ul_class]
       
-      if options[:current_depth] == 0
+      if current_depth == 0
         ul_classes += options[:ul_class_top]
       else
         ul_classes += options[:ul_class_children]
@@ -90,6 +94,7 @@ module AncestryHelper
 
 end
 ```
+
 #### How to use in view
 ```ruby
 # Normally this variable would be set from the controller, but for examples sake
