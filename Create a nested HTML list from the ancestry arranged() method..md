@@ -3,7 +3,7 @@ The Helper takes some options, mostly for styling. There is an option for sortin
 
 Note: This helper should not care about filtering or children depth. That should be handled via the normal ancestry methods before arrange() is called.
 
-Secondary Note: This helper also assumes you are using the ```ruby has_ancestry :cache_depth => true``` option. If you are not using this, remove the references in the helper to `ancestry_depth`.
+Secondary Note: This helper also assumes you are using the ```has_ancestry :cache_depth => true``` option. If you are not using this, remove the references in the helper to `ancestry_depth`.
 
 ```ruby
 #### Configuration options
