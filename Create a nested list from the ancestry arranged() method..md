@@ -94,7 +94,7 @@ end
 ```ruby
 # Normally this variable would be set from the controller, but for examples sake
 # Lets pretend we have a Category model that has_ancestry
-@categories = Category.arrange
+@categories = Category.where({:active => true}).arrange
 
 # simple ul > li structure
 <%= arranged_tree_as_list(@categories) do |category| %>
