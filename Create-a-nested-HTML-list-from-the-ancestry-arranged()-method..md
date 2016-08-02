@@ -60,7 +60,7 @@ module AncestryHelper
 
         li_classes = options[:li_class]  
               
-        if object.ancestry_depth == 0
+        if object.depth == 0
           li_classes += options[:li_class_top]
         else
           li_classes += options[:li_class_children]
@@ -70,7 +70,7 @@ module AncestryHelper
           output << content_tag(:li, capture(object, &block) + arranged_tree_as_list(children, options, &block).html_safe,  :class => li_classes)
         else
           output << content_tag(:li, capture(object, &block), :class => li_classes).html_safe
-          current_depth = object.ancestry_depth
+          current_depth = object.depth
         end
 
     end
