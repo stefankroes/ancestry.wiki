@@ -108,7 +108,7 @@ end
 <% end %>
      
 # use bootstrap styling, as setup in the helper
-<%= arranged_tree_as_list(@categories, {:list_style => :boostrap_list_group}) do |category| %>
+<%= arranged_tree_as_list(@categories, {:list_style => :bootstrap_list_group}) do |category| %>
     # stuff that goes inside the <li></li> tags
     <%= link_to category.name, category_path(category) %>
 <% end %>
