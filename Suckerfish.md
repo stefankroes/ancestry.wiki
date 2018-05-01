@@ -24,6 +24,7 @@ class AnyController < ActionController::Base
     end
     fuc.call(node.descendants.arrange)
   end
+end
 ```
 And in your view, add something like this. It will get you close to the markup needed in those suckerfish examples:
 
