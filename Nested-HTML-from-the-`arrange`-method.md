@@ -1,3 +1,37 @@
+## Recursively render a Rails partial
+
+You will need a helper:
+
+``` ruby
+module AncestryHelper
+  # Recursively render a partial from an Ancestry arranged subtree.
+  def arranged_tree_table_rows(tree)
+    tree.each do |node, children|
+      concat render partial: 'region', object: node
+      arranged_tree_table_rows(children) if children.present?
+    end
+  end
+end
+```
+
+As you would expect, put the subtree in a controller:
+
+``` ruby
+class SomeController < ApplicationController
+  def index
+    @subtree = TreeNode.find_by_name('Crunchy').subtree.arrange
+  end
+end
+```
+
+and render it all in the corresponding view:
+
+``` erb
+<% arranged_tree_table_rows(@subtree) %>
+```
+
+## list
+
 If you have a need to render your ancestry tree of any depth you can use the following helper to make it so. 
 The Helper takes some options, mostly for styling. There is an option for sorting the tree by the current level (or group) we are in. 
 
