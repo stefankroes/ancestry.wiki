@@ -7,7 +7,7 @@ module AncestryHelper
   # Recursively render a partial from an Ancestry arranged subtree.
   def arranged_tree_table_rows(tree)
     tree.each do |node, children|
-      concat render partial: 'region', object: node
+      concat render partial: 'tree_node', object: node
       arranged_tree_table_rows(children) if children.present?
     end
   end
