@@ -14,4 +14,6 @@ Using rails you can simply override the above constant f.ex. in an initializer:
       const_set :ANCESTRY_PATTERN, /\A[\w\-]+(\/[\w\-]+)*\z/
     end
 
-Of course it depends on how your uuid's are shaped, this regex matches ids made up of: `a-zA-Z0-9_-`
+Of course it depends on how your uuid's are shaped, this regex matches ids made up of: `a-zA-Z0-9_-`.
+
+The Regex for [RFC 4122](https://www.ietf.org/rfc/rfc4122.txt) UUID is `/\A[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i` (matches versions 1 through 5, based on [this SO post](https://stackoverflow.com/questions/7905929/how-to-test-valid-uuid-guid/13653180#13653180)).
