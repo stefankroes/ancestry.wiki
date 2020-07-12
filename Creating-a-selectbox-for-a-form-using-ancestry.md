@@ -85,7 +85,7 @@ And then define an extra method for the select display name. You can even enforc
 
 * In the model:
 
-```
+```ruby
 class Category < ActiveRecord::Base
   has_ancestry
 
