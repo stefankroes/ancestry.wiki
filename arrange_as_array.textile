@@ -18,7 +18,7 @@ end
 
 Usage:
 
-```
+```ruby
 a = Node.create(:name => "a")
 b = Node.create(:name => "b")
 c = Node.create(:name => "c", :parent => b)
