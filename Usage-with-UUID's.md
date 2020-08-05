@@ -1,3 +1,5 @@
+**For Versions > 3.1.0**
+
 When using ancestry with a uuid primary key column, it can happen that validation of a record fails due to the check of the primary key format.
 The regex used for testing(against integers only) is in [ancestry.rb](https://github.com/stefankroes/ancestry/blob/master/lib/ancestry.rb):
 
@@ -17,3 +19,14 @@ Using rails you can simply override the above constant f.ex. in an initializer:
 Of course it depends on how your uuid's are shaped, this regex matches ids made up of: `a-zA-Z0-9_-`.
 
 The Regex for [RFC 4122](https://www.ietf.org/rfc/rfc4122.txt) UUID is `/\A[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i` (matches versions 1 through 5, based on [this SO post](https://stackoverflow.com/questions/7905929/how-to-test-valid-uuid-guid/13653180#13653180)).
+
+**Versions 3.1.0 and above**
+
+Set the primary_key_format as `/\A[\w\-]+(\/[\w\-]+)*\z/` when calling `has_ancestry` method as mentioned [here](https://github.com/stefankroes/ancestry/blob/master/README.md#has_ancestry-options)
+
+Example:
+
+```
+class A < ApplicationRecord
+  has_ancestry(primary_key_format: /\A[\w\-]+(\/[\w\-]+)*\z/)
+end
