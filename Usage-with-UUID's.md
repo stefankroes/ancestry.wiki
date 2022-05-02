@@ -1,4 +1,4 @@
-**For Versions > 3.1.0**
+**For Versions < 3.1.0**
 
 When using ancestry with a uuid primary key column, it can happen that validation of a record fails due to the check of the primary key format.
 The regex used for testing(against integers only) is in [ancestry.rb](https://github.com/stefankroes/ancestry/blob/master/lib/ancestry.rb):
