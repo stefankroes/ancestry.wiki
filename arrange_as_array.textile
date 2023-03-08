@@ -39,4 +39,6 @@ Node.arrange_as_array(:order => 'name DESC').each{|n| puts "#{'-' * n.depth} #{n
  -- c
  --- e
 
-```
+# we probably want to use sort_by_ancesry over this one
+Node.sort_by_ancestry(Node.all.ordered_by_ancestry_and(:name DESC), &:name).each{|n| puts "#{'-' * n.depth} #{n.name}" }
+``` 
