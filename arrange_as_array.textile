@@ -1,4 +1,5 @@
 If you want to have your tree in an ordered List accordingly to the tree structure (for example to represent the children in a sorted out list in a select), you can use this snippet:
+
 ```ruby
 class Node < ActiveRecord::Base
   has_ancestry
@@ -39,6 +40,8 @@ Node.arrange_as_array(:order => 'name DESC').each{|n| puts "#{'-' * n.depth} #{n
  -- c
  --- e
 
-# we probably want to use sort_by_ancesry over this one
-Node.sort_by_ancestry(Node.all.ordered_by_ancestry_and(:name DESC), &:name).each{|n| puts "#{'-' * n.depth} #{n.name}" }
-``` 
+nodes = Node.ordered_by_ancestry_and(:name)
+# the name block below sorts in ruby. The above order may suffice.
+Node.sort_by_ancestry(nodes, &:name).each{ |n| puts "#{'-' * n.depth} #{n.name}" }
+
+```
