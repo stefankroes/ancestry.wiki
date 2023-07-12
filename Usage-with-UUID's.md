@@ -1,7 +1,7 @@
 For versions 3.4+
 
 When using ancestry with a uuid primary key column, the validation of the ancestry column needs to be updated.
-By default, it assumes the id will be integers only, so the `primary_key_format` option changes the validation to best meed your needs.
+By default, it assumes the id will be integers only, so the `primary_key_format` option changes the validation to best meet your needs.
 
 ```ruby
 # app/models/model.rb
